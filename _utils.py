@@ -1,45 +1,11 @@
-from __future__ import annotations
+from warnings import warn
 
-import enum
-import typing as t
+from .std import TqdmDeprecationWarning
+from .utils import (  # noqa: F401, pylint: disable=unused-import
+    CUR_OS, IS_NIX, IS_WIN, RE_ANSI, Comparable, FormatReplace, SimpleTextIOWrapper,
+    _environ_cols_wrapper, _is_ascii, _is_utf, _screen_shape_linux, _screen_shape_tput,
+    _screen_shape_windows, _screen_shape_wrapper, _supports_unicode, _term_move_up, colorama)
 
-
-class Sentinel(enum.Enum):
-    """Enum used to define sentinel values.
-
-    .. seealso::
-
-        `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_.
-    """
-
-    UNSET = object()
-    FLAG_NEEDS_VALUE = object()
-
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}.{self.name}"
-
-    def __copy__(self) -> Sentinel:
-        return self
-
-    def __deepcopy__(self, memo: dict[int, t.Any]) -> Sentinel:
-        return self
-
-    def __reduce_ex__(self, protocol: object) -> tuple[t.Any, ...]:
-        return getattr, (self.__class__, self.name)
-
-
-UNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET
-"""Sentinel used to indicate that a value is not set."""
-
-FLAG_NEEDS_VALUE: t.Literal[Sentinel.FLAG_NEEDS_VALUE] = Sentinel.FLAG_NEEDS_VALUE
-"""Sentinel used to indicate an option was passed as a flag without a
-value but is not a flag option.
-
-``Option.consume_value`` uses this to prompt or use the ``flag_value``.
-"""
-
-T_UNSET: t.TypeAlias = t.Literal[Sentinel.UNSET]
-"""Type hint for the :data:`UNSET` sentinel value."""
-
-T_FLAG_NEEDS_VALUE: t.TypeAlias = t.Literal[Sentinel.FLAG_NEEDS_VALUE]
-"""Type hint for the :data:`FLAG_NEEDS_VALUE` sentinel value."""
+warn("This function will be removed in tqdm==5.0.0\n"
+     "Please use `tqdm.utils.*` instead of `tqdm._utils.*`",
+     TqdmDeprecationWarning, stacklevel=2)
