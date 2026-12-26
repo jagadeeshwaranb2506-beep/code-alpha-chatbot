@@ -1,13 +1,7 @@
-from typing import Any, NamedTuple, assert_type
+from typing import Any
 
 import numpy as np
 
-# Subtype of tuple[int, int]
-class XYGrid(NamedTuple):
-    x_axis: int
-    y_axis: int
+# test bounds of _ShapeT_co
 
-arr: np.ndarray[XYGrid, Any]
-
-# Test shape property matches shape typevar
-assert_type(arr.shape, XYGrid)
+np.ndarray[tuple[str, str], Any]  # type: ignore[type-var]

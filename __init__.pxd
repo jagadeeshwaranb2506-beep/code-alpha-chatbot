@@ -1,12 +1,14 @@
-# NumPy static imports for Cython < 3.0
-#
-# DO NOT USE OR REFER TO THIS HEADER
-#
-# This is provided only to generate an error message on older Cython
-# versions.
-#
-# See __init__.cython-30.pxd for the real Cython header
-#
+cimport numpy as np
+from libc.stdint cimport uint32_t, uint64_t
 
-# intentionally created compiler error that only triggers on Cython < 3.0.0
-DEF err = int('Build aborted: the NumPy Cython headers require Cython 3.0.0 or newer.')
+cdef extern from "numpy/random/bitgen.h":
+    struct bitgen:
+        void *state
+        uint64_t (*next_uint64)(void *st) nogil
+        uint32_t (*next_uint32)(void *st) nogil
+        double (*next_double)(void *st) nogil
+        uint64_t (*next_raw)(void *st) nogil
+
+    ctypedef bitgen bitgen_t
+
+from numpy.random.bit_generator cimport BitGenerator, SeedSequence

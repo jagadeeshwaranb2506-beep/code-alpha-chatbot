@@ -1,31 +1,21 @@
-from typing import assert_type
-
 import numpy as np
 import numpy.typing as npt
 
-AR_LIKE_b: list[bool]
-AR_LIKE_u: list[np.uint32]
-AR_LIKE_i: list[int]
-AR_LIKE_f: list[float]
-AR_LIKE_O: list[np.object_]
+AR_c: npt.NDArray[np.complex128]
+AR_m: npt.NDArray[np.timedelta64]
+AR_M: npt.NDArray[np.datetime64]
+AR_O: npt.NDArray[np.object_]
 
-AR_U: npt.NDArray[np.str_]
+np.fix(AR_c)  # type: ignore[arg-type]
+np.fix(AR_m)  # type: ignore[arg-type]
+np.fix(AR_M)  # type: ignore[arg-type]
 
-assert_type(np.fix(AR_LIKE_b), npt.NDArray[np.floating])  # type: ignore[deprecated]
-assert_type(np.fix(AR_LIKE_u), npt.NDArray[np.floating])  # type: ignore[deprecated]
-assert_type(np.fix(AR_LIKE_i), npt.NDArray[np.floating])  # type: ignore[deprecated]
-assert_type(np.fix(AR_LIKE_f), npt.NDArray[np.floating])  # type: ignore[deprecated]
-assert_type(np.fix(AR_LIKE_O), npt.NDArray[np.object_])  # type: ignore[deprecated]
-assert_type(np.fix(AR_LIKE_f, out=AR_U), npt.NDArray[np.str_])  # type: ignore[deprecated]
+np.isposinf(AR_c)  # type: ignore[arg-type]
+np.isposinf(AR_m)  # type: ignore[arg-type]
+np.isposinf(AR_M)  # type: ignore[arg-type]
+np.isposinf(AR_O)  # type: ignore[arg-type]
 
-assert_type(np.isposinf(AR_LIKE_b), npt.NDArray[np.bool])
-assert_type(np.isposinf(AR_LIKE_u), npt.NDArray[np.bool])
-assert_type(np.isposinf(AR_LIKE_i), npt.NDArray[np.bool])
-assert_type(np.isposinf(AR_LIKE_f), npt.NDArray[np.bool])
-assert_type(np.isposinf(AR_LIKE_f, out=AR_U), npt.NDArray[np.str_])
-
-assert_type(np.isneginf(AR_LIKE_b), npt.NDArray[np.bool])
-assert_type(np.isneginf(AR_LIKE_u), npt.NDArray[np.bool])
-assert_type(np.isneginf(AR_LIKE_i), npt.NDArray[np.bool])
-assert_type(np.isneginf(AR_LIKE_f), npt.NDArray[np.bool])
-assert_type(np.isneginf(AR_LIKE_f, out=AR_U), npt.NDArray[np.str_])
+np.isneginf(AR_c)  # type: ignore[arg-type]
+np.isneginf(AR_m)  # type: ignore[arg-type]
+np.isneginf(AR_M)  # type: ignore[arg-type]
+np.isneginf(AR_O)  # type: ignore[arg-type]
